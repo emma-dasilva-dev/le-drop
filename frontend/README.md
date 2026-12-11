@@ -1,43 +1,49 @@
 # Le Drop — frontend test
 
-A React + TypeScript implementation of the supplied mobile reference. The approved V3 artwork is rendered independently in Blender and loaded as a transparent PNG. No real-time 3D engine is required.
+A React + TypeScript implementation of the supplied mobile reference. The approved V3 artwork was created in Blender and is included as a transparent PNG. No real-time 3D engine is needed.
 
-## Install
+## Run locally
 
-This archive is a source overlay for a standard Vite React TypeScript starter. Create the starter if it does not exist:
-
-```bash
-cd ~/Projects/le-drop
-npm create vite@latest frontend -- --template react-ts
-cd frontend
-npm install
-npm install lucide-react @fontsource/poppins
-```
-
-Extract the source archive into `frontend/`, replacing the starter's `src/App.tsx`, `src/main.tsx`, `src/index.css` and `index.html`. Back up any existing custom edits first. Copy the already-rendered PNG:
+Use Node.js 24 and npm.
 
 ```bash
-mkdir -p public/assets
-cp ../assets/3d/drop-v3-final.png public/assets/drop.png
+git clone https://github.com/emma-dasilva-dev/le-drop.git
+cd le-drop/frontend
+npm ci
 npm run dev
 ```
 
-Open the address printed by Vite. Append `?demo=1` for a 35-second test countdown and controls to jump to zero or restart. Normal mode computes noon in Benin (UTC+01:00) independently of the visitor's device timezone. The mock campaign starts December 9, 2026 and ends December 31, 2026; dates outside the campaign are clamped to its endpoints. The hint and reward are mock data reused for each day. Adjust `src/lib/drop.ts` when the actual timezone or campaign schedule is confirmed.
+If you already have the repository locally, pull instead of cloning again:
+
+```bash
+cd ~/Projects/le-drop
+git pull --ff-only
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. Append `?demo=1` for a 35-second test countdown, with controls to simulate noon or restart. The normal mode computes noon in Benin (UTC+01:00) independently of the device timezone. The mock campaign starts December 9, 2026 and ends December 31, 2026; dates outside it are clamped to its endpoints. The hint and reward are mock data reused for each day.
 
 ## Verify
 
 ```bash
-npm run build
+npm test
 npm run lint
-npx tsc src/lib/drop.ts --target es2022 --module commonjs --outDir /tmp/le-drop-test
-node tests/drop.test.cjs /tmp/le-drop-test/drop.js
+npm run build
 ```
 
-Check a 320px and 390px viewport, desktop, keyboard tab order, demo countdown at zero, restart, reminder state, copy and share. Reduced-motion preferences are respected. The artwork is a single static PNG, so the reveal crossfades to a reward state rather than independently moving the shackle and curtains.
+Check 320px and 390px viewports, desktop, keyboard tab order, the demo countdown at zero, restart, reminder state, copy and share. Reduced-motion preferences are respected.
+
+## Artwork
+
+The committed image is `frontend/public/assets/drop.png` (V3 preview). The source scene generator is `scripts/render_scene_v3.py`. Keep the approved geometry and materials unchanged unless a new visual direction is agreed. Replace the committed PNG with the high-resolution export when available. Blender working files and intermediate renders are excluded from version control.
 
 ## Scope
 
-- The reminder is a page-local reminder, not background push notifications.
-- The reward code is explicitly fictitious. Real reward inventory and redemption need server-side enforcement and a server-authoritative deadline.
-- The back control opens a minimal mock campaign view, not the real PAE navigation.
-- Timer unit tests passed in the authoring environment. React build, lint and browser visual validation need to be run locally; npm access was unavailable in the authoring environment and the user's final Blender PNG was not provided.
+- The reminder is page-local, not background push notifications.
+- The reward code is fictitious. Real reward inventory and redemption need server-side enforcement and a server-authoritative deadline.
+- The back control opens a minimal mock campaign view, not real PAE navigation.
+- The artwork is a single static PNG; the reveal crossfades to a reward state.
+- The timezone and campaign schedule are assumptions to confirm before production use.
+- Countdown unit tests passed in the authoring environment. Full build, lint and browser visual validation remain to be verified.
