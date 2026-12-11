@@ -18,6 +18,7 @@ export default function App() {
   const [demoTarget, setDemoTarget] = useState(() => Date.now() + DEMO_SECONDS * 1000);
   const [doorsVisible, setDoorsVisible] = useState(false);
   const [reminderFor, setReminderFor] = useState<number | null>(null);
+  const [claimedFor, setClaimedFor] = useState<number | null>(null);
   const [copiedFor, setCopiedFor] = useState<number | null>(null);
   const [message, setMessage] = useState('');
   const actual = getDrop(now);
@@ -25,12 +26,13 @@ export default function App() {
   const seconds = remainingSeconds(drop.opensAt, now);
   const open = seconds === 0;
   const subscribed = reminderFor === drop.opensAt;
+  const claimed = claimedFor === drop.opensAt;
   const copied = copiedFor === drop.opensAt;
   const date = dateLabel(drop.day);
 
   function resetDemo() {
     setDemoTarget(Date.now() + DEMO_SECONDS * 1000);
-    setReminderFor(null); setCopiedFor(null); setMessage('Démo relancée.');
+    setReminderFor(null); setClaimedFor(null); setCopiedFor(null); setMessage('Démo relancée.');
   }
   async function shareDrop() {
     const url = new URL(window.location.href);
@@ -48,6 +50,12 @@ export default function App() {
     }
   }
   async function claim() {
+    if (!open) return;
+    if (!claimed) {
+      setClaimedFor(drop.opensAt);
+      setMessage('Ton code de démonstration est prêt.');
+      return;
+    }
     try { await copyText(REWARD_CODE); setCopiedFor(drop.opensAt); setMessage('Code de démonstration copié.'); }
     catch { setMessage(`Code à copier manuellement : ${REWARD_CODE}`); }
   }
@@ -63,17 +71,18 @@ export default function App() {
         <button type="button" className="icon-button" aria-label="Partager le Drop" onClick={shareDrop}><Share size={23} strokeWidth={1.6} /></button>
       </header>
       <DropVisual open={open} />
-      <section className="drop-details" aria-label="Informations sur le Drop">
+      <section className={`drop-details${open ? ' drop-details--open' : ''}`} aria-label="Informations sur le Drop">
             <p className="opening-label" aria-live="polite">{open ? 'Disponible maintenant' : 'Ouvre à midi'}</p>
             <Countdown seconds={seconds} />
             <div className="drop-description">
-              <h2>{open ? '« La surprise est à toi. »' : '« Ça se boit, et ça se mâche. »'}</h2>
-              <p>{open ? 'Récupère ton code de démonstration.' : 'Rush : les plus rapides repartent avec un code.'}</p>
+              <h2>{open ? 'Un bubble tea offert !' : '« Ça se boit, et ça se mâche. »'}</h2>
+              <p>{open ? 'Le secret du jour est révélé. À toi de jouer.' : 'Rush : les plus rapides repartent avec un code.'}</p>
             </div>
             {open ? (
               <div className="claim-area">
-                <div className="reward-code"><span>Code de démonstration</span><strong>{REWARD_CODE}</strong></div>
-                <button type="button" className="primary-button" onClick={claim}>{copied ? <><Check size={19} /> Code copié</> : <><Copy size={19} /> Récupérer mon code</>}</button>
+                {claimed && <div className="reward-code"><span>Code de démonstration</span><strong>{REWARD_CODE}</strong></div>}
+                <button type="button" className="primary-button" onClick={claim}>{!claimed ? 'Récupérer mon code' : copied ? <><Check size={19} /> Code copié</> : <><Copy size={19} /> Copier mon code</>}</button>
+                <p className="reward-disclaimer">Offre fictive · démonstration frontend</p>
               </div>
             ) : (
               <button type="button" className="primary-button" aria-pressed={subscribed} onClick={() => {setReminderFor(subscribed ? null : drop.opensAt); setMessage(subscribed ? 'Rappel désactivé.' : 'Rappel activé sur cette page. Garde-la ouverte jusqu’à midi.');}}>{subscribed ? <><Check size={19} /> Rappel activé</> : 'Me prévenir'}</button>
@@ -86,7 +95,7 @@ export default function App() {
       </section>
       {demo && <aside className="demo-tools" aria-label="Outils de démonstration">
         <span>Mode démo · 35 secondes · code fictif</span>
-        <button type="button" onClick={() => {setDemoTarget(Date.now()); setCopiedFor(null); setMessage('');}}>Simuler midi</button>
+        <button type="button" onClick={() => {setDemoTarget(Date.now()); setClaimedFor(null); setCopiedFor(null); setMessage('');}}>Simuler midi</button>
         <button type="button" onClick={resetDemo}><RotateCcw size={14} /> Relancer</button>
         <a href={window.location.pathname}>Mode normal</a>
       </aside>}
