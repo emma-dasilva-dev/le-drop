@@ -12,6 +12,7 @@ type DoorsSheetProps = {
 
 export function DoorsSheet({ visible, currentDay, dropOpen, onDismiss }: DoorsSheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const doors = getDoors(currentDay, dropOpen);
   // Feature today's door first, then show the remaining dates in order.
   const ordered = [...doors.filter(door => door.day === currentDay), ...doors.filter(door => door.day !== currentDay)];
@@ -26,6 +27,7 @@ export function DoorsSheet({ visible, currentDay, dropOpen, onDismiss }: DoorsSh
     root.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
     dialog.showModal();
+    titleRef.current?.focus({ preventScroll: true });
     dialog.scrollTop = 0;
     return () => {
       dialog.close();
@@ -51,8 +53,8 @@ export function DoorsSheet({ visible, currentDay, dropOpen, onDismiss }: DoorsSh
     >
       <div className="doors-handle" aria-hidden="true" />
       <div className="doors-heading">
-        <h2 id="doors-title">Les 21 portes</h2>
-        <button className="doors-close" type="button" aria-label="Fermer les 21 portes" autoFocus onClick={onDismiss}>
+        <h2 id="doors-title" ref={titleRef} tabIndex={-1}>Les 21 portes</h2>
+        <button className="doors-close" type="button" aria-label="Fermer les 21 portes" onClick={onDismiss}>
           <X size={24} strokeWidth={1.7} />
         </button>
       </div>
