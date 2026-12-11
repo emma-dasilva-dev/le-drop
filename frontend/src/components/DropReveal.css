@@ -71,15 +71,24 @@
   top: 0;
   width: 50%;
   height: 100%;
-  background-image: url('/assets/drop-bg.webp');
   background-size: 200% 100%;
   background-repeat: no-repeat;
+  will-change: transform;
 }
-.reveal-curtain > span:first-child { left: 0; background-position: left center; }
-.reveal-curtain > span:last-child { right: 0; background-position: right center; }
+.reveal-curtain > span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.reveal-curtain > span:first-child::after { background: linear-gradient(90deg, #12051055, transparent 55%, #190914aa 99%); }
+.reveal-curtain > span:last-child::after { background: linear-gradient(270deg, #12051055, transparent 55%, #190914aa 99%); }
+.reveal-curtain > span:first-child { left: 0; background-position: left center; transform-origin: left center; }
+.reveal-curtain > span:last-child { right: 0; background-position: right center; transform-origin: right center; }
 .visual .artwork-closed { z-index: 3; }
 .visual--open .artwork-closed {
-  animation: lock-dissolve .58s ease both;
+  animation: lock-dissolve .56s ease both;
   transition: none;
 }
 .visual--open .reward-art {
@@ -88,18 +97,34 @@
   transition: none;
 }
 .visual--open .reveal-curtain { visibility: visible; }
-.visual--open .reveal-curtain > span:first-child { animation: curtain-left .9s .38s cubic-bezier(.5,0,.2,1) both; }
-.visual--open .reveal-curtain > span:last-child { animation: curtain-right .9s .38s cubic-bezier(.5,0,.2,1) both; }
-.visual--open .reward-ticket { animation: ticket-arrive .7s .55s cubic-bezier(.2,.8,.2,1) both; }
+.visual--open .reveal-curtain > span:first-child { animation: curtain-left 1.12s .34s cubic-bezier(.45,.05,.25,1) both; }
+.visual--open .reveal-curtain > span:last-child { animation: curtain-right 1.16s .36s cubic-bezier(.45,.05,.25,1) both; }
+.visual--open .reward-ticket { animation: ticket-arrive .8s .56s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes lock-dissolve {
   0% { opacity: 1; transform: scale(1); filter: brightness(1); }
   25% { opacity: 1; filter: brightness(1.12); }
   100% { opacity: 0; transform: scale(1.025); filter: brightness(1); }
 }
-@keyframes curtain-left { from { transform: translateX(0); } to { transform: translateX(-101%); } }
-@keyframes curtain-right { from { transform: translateX(0); } to { transform: translateX(101%); } }
+/* Gather the folds toward the outer edges before clearing the aperture. */
+.visual--open .reveal-curtain > span::after { animation: curtain-shadow 1.12s .34s ease both; }
+@keyframes curtain-left {
+  0% { transform: translateX(0) scaleX(1); }
+  18% { transform: translateX(-2%) scaleX(.94); }
+  63% { transform: translateX(-20%) scaleX(.45); }
+  100% { transform: translateX(-42%) scaleX(.38); }
+}
+@keyframes curtain-right {
+  0% { transform: translateX(0) scaleX(1); }
+  18% { transform: translateX(2%) scaleX(.94); }
+  63% { transform: translateX(20%) scaleX(.45); }
+  100% { transform: translateX(42%) scaleX(.38); }
+}
+@keyframes curtain-shadow {
+  0% { opacity: 0; }
+  65%, 100% { opacity: .85; }
+}
 @keyframes ticket-arrive {
-  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  from { opacity: 0; transform: translateY(18px) scale(.94); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .drop-details--open .opening-label { color: #d7a9b8; }
@@ -107,6 +132,14 @@
 .drop-details--open .reward-code { user-select: text; }
 .drop-details--open .reward-code strong { overflow-wrap: anywhere; }
 .reward-disclaimer { margin: 8px 0 0; color: #a6a3a5; font-size: 11px; }
+/* The reference timer stays still until the last ten seconds. */
+.drop-page--imminent .visual::after { opacity: .68; transition: opacity 1s ease; }
+.countdown--imminent .time-unit:last-child .time-value { animation: final-tick .32s ease-out both; }
+.countdown--urgent .time-unit:last-child .time-value { color: #ffb4c5; }
+@keyframes final-tick {
+  from { opacity: .72; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @media (prefers-reduced-motion: reduce) {
   .visual--open .artwork-closed { opacity: 0; transform: none; animation: none; }
   .visual--open .reveal-curtain { visibility: hidden; }
