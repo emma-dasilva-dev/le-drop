@@ -145,3 +145,23 @@
   .visual--open .reveal-curtain { visibility: hidden; }
   .visual--open .reward-ticket { animation: none; opacity: 1; transform: none; }
 }
+
+/* Discreet opt-in audio control, outside the approved card layout. */
+.sound-control { margin-top: 10px; text-align: center; }
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: transparent;
+  color: #b0adb0;
+  font-size: 12px;
+  font-weight: 500;
+}
+.sound-toggle[aria-pressed="true"] { color: #fafafa; }
+.sound-toggle:hover { color: #fafafa; }
+.sound-toggle:focus-visible { outline-color: #bdbdbd; }
+.sound-control p { font-size: 11px; color: #b0adb0; margin: 0; }
