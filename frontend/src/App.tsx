@@ -61,15 +61,15 @@ export default function App() {
   return (
     <main className="drop-page">
       <header className="drop-header">
-        {listView ? <span className="header-spacer" /> : <button type="button" className="icon-button" aria-label="Retour aux drops" onClick={() => {setListView(true); setMessage('');}}><ArrowLeft size={23} strokeWidth={1.7} /></button>}
+        {listView ? <span className="header-spacer" /> : <button type="button" className="icon-button" aria-label="Retour aux portes" onClick={() => {setListView(true); setMessage('');}}><ArrowLeft size={23} strokeWidth={1.7} /></button>}
         <div className="header-copy">
-          <h1 tabIndex={-1} ref={headingRef}>{listView ? 'Le Drop' : `Le Drop, jour ${drop.number}`}</h1>
+          <h1 tabIndex={-1} ref={headingRef}>{listView ? 'Les 21 portes' : `Le Drop, jour ${drop.number}`}</h1>
           <p>{listView ? 'Une surprise chaque jour à midi' : date}</p>
         </div>
         <button type="button" className="icon-button" aria-label="Partager le Drop" onClick={shareDrop}><Share size={23} strokeWidth={1.6} /></button>
       </header>
       {listView ? (
-        <section className="overview" aria-label="Drop disponible">
+        <section className="overview" aria-label="Porte du jour">
           <button className="overview-card" onClick={() => {setListView(false); setMessage('');}}>
             <span className="overview-image"><img src={`${import.meta.env.BASE_URL}assets/drop.png`} alt="" /></span>
             <span><strong>Le Drop, jour {drop.number}</strong><small>{date}</small><small>{open ? 'Disponible' : 'Ouvre à midi'}</small></span>
@@ -93,11 +93,11 @@ export default function App() {
             ) : (
               <button type="button" className="primary-button" aria-pressed={subscribed} onClick={() => {setReminderFor(subscribed ? null : drop.opensAt); setMessage(subscribed ? 'Rappel désactivé.' : 'Rappel activé sur cette page. Garde-la ouverte jusqu’à midi.');}}>{subscribed ? <><Check size={19} /> Rappel activé</> : 'Me prévenir'}</button>
             )}
-            <p className="feedback" role="status">{open && subscribed && message.startsWith('Rappel activé') ? 'Le Drop est ouvert ! Tu peux découvrir la surprise.' : message}</p>
-            <div className="secondary-actions">
+            <div className="secondary-actions" role="group" aria-label="Autres actions">
               <button type="button" onClick={shareDrop}>Partager</button>
-              <button type="button" onClick={() => {setListView(true); setMessage('');}}>Voir les Drops</button>
+              <button type="button" onClick={() => {setListView(true); setMessage('');}}>Les 21 portes</button>
             </div>
+            <p className="feedback" role="status">{open && subscribed && message.startsWith('Rappel activé') ? 'Le Drop est ouvert ! Tu peux découvrir la surprise.' : message}</p>
           </section>
         </>
       )}
