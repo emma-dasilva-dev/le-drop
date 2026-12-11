@@ -83,6 +83,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .primary-button { min-height: 48px; margin-top: 20px; }
   .secondary-actions button { min-height: 44px; }
 }
+/* Reduce empty space on phones without changing the artwork size. */
+@media (max-width: 599px) {
+  .drop-page { padding-top: 18px; }
+  .visual { margin-top: 18px; }
+}
 @media (max-width: 340px) {
   .drop-page { padding-inline: 13px; }
   .drop-header { grid-template-columns: 40px minmax(0,1fr) 40px; }
