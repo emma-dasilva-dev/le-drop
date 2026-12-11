@@ -1,0 +1,12 @@
+
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+!.env.example
+*.blend
+*.blend1
+__pycache__/
+assets/3d/
+.DS_Store
