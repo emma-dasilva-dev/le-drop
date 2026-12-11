@@ -89,6 +89,72 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .icon-button { width: 40px; height: 40px; }
   .countdown { width: 90%; }
 }
+/* Fit the closed card inside the smallest visible mobile browser viewport.
+   Keep natural scrolling for very short screens, zoomed text and other states. */
+@media (max-width: 599px) and (orientation: portrait) {
+  .drop-page:has(> .visual:not(.visual--open)) {
+    display: grid;
+    grid-template-rows: auto minmax(140px, 1fr) auto;
+    grid-auto-rows: auto;
+    height: max(100svh, 560px);
+    min-height: 100svh;
+    padding-top: clamp(12px, 2.5svh, 22px);
+    padding-bottom: 12px;
+    row-gap: clamp(10px, 2svh, 16px);
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .drop-page:has(> .visual:not(.visual--open)) > .visual {
+    display: grid;
+    place-items: center;
+    container-type: size;
+    margin-top: 0;
+    min-height: 0;
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .artwork {
+    width: min(90.5%, 80cqh);
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .drop-details {
+    margin-top: 0;
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .opening-label {
+    margin-bottom: 3px;
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .countdown {
+    width: min(82%, 350px);
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .time-value,
+  .drop-page:has(> .visual:not(.visual--open)) .time-unit:not(:last-child)::after {
+    font-size: clamp(32px, min(15cqw, 8svh), 64px);
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .time-label {
+    margin-top: 2px;
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .drop-description {
+    margin-top: clamp(10px, 2svh, 15px);
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .drop-description p {
+    margin-top: 4px;
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .primary-button {
+    min-height: 48px;
+    margin-top: clamp(12px, 2.4svh, 18px);
+    padding-block: 9px;
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .secondary-actions {
+    margin-top: 8px;
+    gap: 8px;
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .secondary-actions button {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  .drop-page:has(> .visual:not(.visual--open)) .demo-tools {
+    margin-top: 0;
+    padding-top: 8px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
