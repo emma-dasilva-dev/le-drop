@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { ArrowLeft, Share, Check, Copy, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Share, Check, Copy, RotateCcw } from 'lucide-react';
 import { Countdown } from './components/Countdown';
 import { DropVisual } from './components/DropVisual';
 import { DoorsSheet } from './components/DoorsSheet';
 import { useClock } from './hooks/useClock';
-import { useDropSound } from './hooks/useDropSound';
 import { CAMPAIGN_START, DEMO_SECONDS, REWARD_CODE, dateLabel, getDrop, remainingSeconds } from './lib/drop';
 
 const demo = new URLSearchParams(window.location.search).get('demo') === '1';
@@ -26,7 +25,6 @@ export default function App() {
   const drop = demo ? { day: CAMPAIGN_START, number: 1, opensAt: demoTarget } : actual;
   const seconds = remainingSeconds(drop.opensAt, now);
   const open = seconds === 0;
-  const sound = useDropSound(seconds, drop.opensAt);
   const subscribed = reminderFor === drop.opensAt;
   const claimed = claimedFor === drop.opensAt;
   const copied = copiedFor === drop.opensAt;
@@ -58,7 +56,7 @@ export default function App() {
       setMessage('Ton code de démonstration est prêt.');
       return;
     }
-    try { await copyText(REWARD_CODE); setCopiedFor(drop.opensAt); setMessage('Code de démonstration copié.'); sound.confirm(); }
+    try { await copyText(REWARD_CODE); setCopiedFor(drop.opensAt); setMessage('Code de démonstration copié.'); }
     catch { setMessage(`Code à copier manuellement : ${REWARD_CODE}`); }
   }
 
@@ -94,13 +92,6 @@ export default function App() {
               <button type="button" aria-haspopup="dialog" onClick={() => setDoorsVisible(true)}>Les 21 portes</button>
             </div>
             <p className="feedback" role="status">{open && subscribed && message.startsWith('Rappel activé') ? 'Le Drop est ouvert ! Tu peux découvrir la surprise.' : message}</p>
-        <div className="sound-control">
-          <button type="button" className="sound-toggle" aria-pressed={sound.status === 'on'} onClick={sound.toggle}>
-            {sound.status === 'on' ? <Volume2 size={16} strokeWidth={1.7} /> : <VolumeX size={16} strokeWidth={1.7} />}
-            {sound.status === 'on' ? 'Son activé' : sound.status === 'loading' ? 'Chargement du son…' : sound.status === 'error' ? 'Réessayer le son' : 'Activer le son'}
-          </button>
-          {sound.status === 'error' && <p role="status">Le son est indisponible. Le Drop reste accessible.</p>}
-        </div>
       </section>
       {demo && <aside className="demo-tools" aria-label="Outils de démonstration">
         <span>Mode démo · 35 secondes · code fictif</span>
