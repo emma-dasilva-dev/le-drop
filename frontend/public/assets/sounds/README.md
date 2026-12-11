@@ -1,6 +1,6 @@
 # Le Drop sound effects
 
-Download these original MP3s from Pixabay and rename them as indicated. Do not commit audio until the files have been previewed and approved.
+These five MP3s are included as named below. Verify source URLs against the original downloads before publication.
 
 | File | Source | Purpose |
 | --- | --- | --- |
@@ -12,4 +12,4 @@ Download these original MP3s from Pixabay and rename them as indicated. Do not c
 
 License: [Pixabay Content License](https://pixabay.com/service/license-summary/). Retain the original source URLs and any available download certificates. Files are intended for use as part of the project, not standalone redistribution.
 
-Audio integration is pending. No audio files are included yet.
+Audio is opt-in. Tap Activer le son to load the effects and unlock browser playback. The final three seconds play a short tick; the unlock plays at zero, the curtain at +0.34s, and the reward reveal at +1.12s. Successful clipboard copying plays the confirmation cue. Muting or hiding the page stops queued audio. Sound loading failures do not block the countdown or reward. Browser playback and the final mix still require device testing.
