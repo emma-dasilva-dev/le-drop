@@ -61,7 +61,7 @@ export default function App() {
   }
 
   return (
-    <main className="drop-page">
+    <main className={`drop-page${seconds > 0 && seconds <= 10 ? ' drop-page--imminent' : ''}`}>
       <header className="drop-header">
         <button type="button" className="icon-button" aria-label="Retour aux portes" aria-haspopup="dialog" onClick={() => setDoorsVisible(true)}><ArrowLeft size={23} strokeWidth={1.7} /></button>
         <div className="header-copy">
