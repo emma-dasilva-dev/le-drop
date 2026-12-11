@@ -71,7 +71,7 @@ export default function App() {
       {listView ? (
         <section className="overview" aria-label="Porte du jour">
           <button className="overview-card" onClick={() => {setListView(false); setMessage('');}}>
-            <span className="overview-image"><img src={`${import.meta.env.BASE_URL}assets/drop.png`} alt="" /></span>
+            <span className="overview-image"><img src={`${import.meta.env.BASE_URL}assets/drop-realistic.webp`} alt="" /></span>
             <span><strong>Le Drop, jour {drop.number}</strong><small>{date}</small><small>{open ? 'Disponible' : 'Ouvre à midi'}</small></span>
           </button>
         </section>

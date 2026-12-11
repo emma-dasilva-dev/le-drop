@@ -15,8 +15,8 @@ export function DropVisual({ open }: { open: boolean }) {
           <span>À toi de jouer.</span>
         </div>
         <div className="artwork-closed" aria-hidden={open}>
-          {failed ? <div className="asset-error">Visuel indisponible.<br />Ajoute public/assets/drop.png.</div> :
-            <img src={`${import.meta.env.BASE_URL}assets/drop.png`} alt="Cadenas en verre, chrome et orange devant un rideau rose" width="960" height="1200" fetchPriority="high" onError={() => setFailed(true)} />}
+          {failed ? <div className="asset-error">Visuel indisponible.<br />Ajoute public/assets/drop-realistic.webp.</div> :
+            <img src={`${import.meta.env.BASE_URL}assets/drop-realistic.webp`} alt="Cadenas en verre, chrome et orange devant un rideau rose" width="960" height="1200" fetchPriority="high" onError={() => setFailed(true)} />}
         </div>
       </div>
     </div>
