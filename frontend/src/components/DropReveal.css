@@ -1,63 +1,69 @@
-/* Only the unlocked state changes the approved visual. */
+/* The closed-state image and curtain sequence remain unchanged. */
 .artwork .reward-art {
   inset: 0;
-  padding: 18px;
-  gap: 0;
-  background: radial-gradient(ellipse at 50% 38%, #733049, #291923 60%, #141215 100%);
+  display: grid;
+  place-items: center;
+  padding: 10% 14px 6%;
+  background:
+    radial-gradient(ellipse at 50% 46%, #b76a8270 0%, transparent 54%),
+    radial-gradient(ellipse at 50% 34%, #68314b, #271a27 65%, #151218);
 }
-.reward-ticket {
-  position: relative;
-  width: min(100%, 260px);
-  border-radius: 18px;
-  background: #f9f5ef;
-  color: #191518;
-  padding: clamp(14px, 5cqw, 24px);
-  text-align: left;
-  box-shadow: 0 14px 35px #0005;
-}
-.reward-ticket::before, .reward-ticket::after {
-  content: '';
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  background: #39212e;
-  border-radius: 50%;
-  top: 74%;
-  transform: translateY(-50%);
-}
-.reward-ticket::before { left: -8px; }
-.reward-ticket::after { right: -8px; }
-.reward-ticket .ticket-kicker {
-  display: block;
-  font-size: clamp(9px, 2.6cqw, 11px);
-  letter-spacing: .12em;
-  font-weight: 600;
-  color: #7c374c;
-}
-.ticket-illustration {
-  display: block;
-  width: min(100%, 100px);
-  height: auto;
-  margin: 10px auto 12px;
-}
-.reward-ticket strong {
-  display: block;
-  font-size: clamp(23px, 7cqw, 34px);
-  letter-spacing: -.055em;
-  font-weight: 600;
-  line-height: 1.05;
-}
-.ticket-footer {
-  display: flex;
+.reward-showcase {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin-top: 14px;
-  border-top: 1px dashed #b4a4a5;
-  padding-top: 11px;
-  font-size: 10px;
-  font-weight: 500;
-  color: #71545a;
+  gap: clamp(5px, 1.8cqw, 10px);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  text-align: center;
+}
+.reward-kicker {
+  color: #f3c5d5;
+  font-size: clamp(9px, 2.7cqw, 12px);
+  font-weight: 600;
+  letter-spacing: .15em;
+  line-height: 1.3;
+}
+.drink-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  isolation: isolate;
+}
+.reward-glow {
+  position: absolute;
+  inset: 12% 4%;
+  background: radial-gradient(ellipse, #ed92ab55, #ed92ab12 55%, transparent 73%);
+  filter: blur(10px);
+  z-index: -1;
+}
+.drink-hero {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: 240px;
+  filter: drop-shadow(0 8px 16px #18091155);
+}
+.reward-copy strong {
+  display: block;
+  color: #fff;
+  font-size: clamp(22px, 7.5cqw, 36px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+.reward-copy > span {
+  display: block;
+  color: #e3bac8;
+  font-size: clamp(10px, 3cqw, 13px);
+  line-height: 1.4;
+  margin-top: 6px;
 }
 .reveal-curtain {
   position: absolute;
@@ -99,7 +105,7 @@
 .visual--open .reveal-curtain { visibility: visible; }
 .visual--open .reveal-curtain > span:first-child { animation: curtain-left 1.12s .34s cubic-bezier(.45,.05,.25,1) both; }
 .visual--open .reveal-curtain > span:last-child { animation: curtain-right 1.16s .36s cubic-bezier(.45,.05,.25,1) both; }
-.visual--open .reward-ticket { animation: ticket-arrive .8s .56s cubic-bezier(.2,.8,.2,1) both; }
+.visual--open .reward-showcase { animation: showcase-arrive .8s .56s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes lock-dissolve {
   0% { opacity: 1; transform: scale(1); filter: brightness(1); }
   25% { opacity: 1; filter: brightness(1.12); }
@@ -123,7 +129,7 @@
   0% { opacity: 0; }
   65%, 100% { opacity: .85; }
 }
-@keyframes ticket-arrive {
+@keyframes showcase-arrive {
   from { opacity: 0; transform: translateY(18px) scale(.94); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
@@ -143,5 +149,5 @@
 @media (prefers-reduced-motion: reduce) {
   .visual--open .artwork-closed { opacity: 0; transform: none; animation: none; }
   .visual--open .reveal-curtain { visibility: hidden; }
-  .visual--open .reward-ticket { animation: none; opacity: 1; transform: none; }
+  .visual--open .reward-showcase { animation: none; opacity: 1; transform: none; }
 }
