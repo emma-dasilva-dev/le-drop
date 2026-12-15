@@ -190,17 +190,6 @@
 .drop-details--open .opening-label { color: #e9b6d4; font-size: clamp(13px, 3.7cqw, 15px); }
 .drop-details--open .drop-description { margin: 6px 0 0; }
 .drop-details--open .drop-description p { margin-top: 0; }
-.revealed-clue {
-  display: inline-block;
-  max-width: 100%;
-  margin: 9px auto 0;
-  padding: 5px 11px;
-  border: 1px solid #533848;
-  border-radius: 999px;
-  color: #d9bccf;
-  font-size: clamp(10px, 2.9cqw, 12px);
-  line-height: 1.5;
-}
 .drop-details--open .claim-area .primary-button { margin-top: 16px; }
 .drop-details--open .reward-code {
   user-select: text;
