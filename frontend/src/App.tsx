@@ -143,7 +143,7 @@ export default function App() {
       </section>
       {demo && <aside className="demo-tools" aria-label="Outils de démonstration">
         <span>Mode démo · {DEMO_SECONDS} secondes · code fictif</span>
-        <button type="button" onClick={() => {setArchiveDay(null); setDemoTarget(Date.now()); setReminderFor(null); setClaimedFor(null); setCopiedFor(null); setFeedback(null);}}>Simuler midi</button>
+        <button type="button" onClick={resetDemo}>Simuler midi</button>
         <button type="button" onClick={resetDemo}><RotateCcw size={14} /> Relancer</button>
         <button type="button" onClick={() => {setDemoDay(nextDemoDay(demoDay)); resetDemo();}}>Jour suivant</button>
         <a href={window.location.pathname}>Mode normal</a>
