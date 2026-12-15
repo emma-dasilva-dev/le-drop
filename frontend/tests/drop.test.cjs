@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { getDrop, remainingSeconds, timeParts, dateLabel, getDoors } = require(process.argv[2] || '../.test-build/drop.js');
+const { getDrop, remainingSeconds, timeParts, dateLabel, getDoors, campaignEnded, getReward, calendarReminder } = require(process.argv[2] || '../.test-build/drop.js');
 const noon = Date.UTC(2026, 11, 11, 11);
 test('Benin noon is 11 UTC, first day and French date', () => {
   assert.deepEqual(getDrop(noon - 35_000), { day: Date.UTC(2026,11,11), number: 1, opensAt: noon });
@@ -38,4 +38,34 @@ test('calendar distinguishes past, current-open and future doors', () => {
   assert.deepEqual(doors.slice(0,4).map(door => door.state), ['past','past','current-open','future']);
   assert.equal(doors.filter(door => door.state.startsWith('current')).length, 1);
   assert.equal(getDoors(Date.UTC(2026,11,31), true)[20].state, 'current-open');
+});
+
+test('campaign expires exactly at midnight in Benin after December 31', () => {
+  const end = Date.UTC(2026,11,31,23);
+  assert.equal(campaignEnded(end - 1), false);
+  assert.equal(campaignEnded(end), true);
+  assert.ok(getDoors(Date.UTC(2026,11,31), false, true).every(door => door.state === 'past'));
+});
+test('every date has a distinct fictitious offer and claim code', () => {
+  const rewards = Array.from({length:21}, (_, index) => getReward(Date.UTC(2026,11,11 + index)));
+  assert.equal(new Set(rewards.map(reward => reward.code)).size, 21);
+  assert.equal(new Set(rewards.map(reward => reward.detail)).size, 21);
+  assert.equal(getReward(Date.UTC(2026,11,11), true).code, 'DROP-DEMO');
+});
+test('calendar download targets Benin noon with a five-minute alarm', () => {
+  const calendar = calendarReminder(noon, noon - 60_000);
+  assert.ok(calendar.includes('DTSTART:20261211T110000Z\r\n'));
+  assert.ok(calendar.includes('TRIGGER:-PT5M\r\n'));
+  assert.ok(calendar.endsWith('END:VCALENDAR\r\n'));
+});
+test('all 21 days advance correctly from midnight to noon', () => {
+  for (let i = 0; i < 21; i++) {
+    const start = Date.UTC(2026,11,11 + i) - 3_600_000;
+    const target = start + 12 * 3_600_000;
+    assert.equal(getDrop(start).number, i + 1);
+    assert.equal(getDrop(start).opensAt, target);
+    assert.equal(remainingSeconds(target, start), 43_200);
+    assert.equal(remainingSeconds(target, target - 1), 1);
+    assert.equal(remainingSeconds(target, target), 0);
+  }
 });
