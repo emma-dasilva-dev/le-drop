@@ -66,7 +66,7 @@ export function DoorsSheet({ visible, currentDay, dropOpen, ended = false, onSel
           const current = !ended && door.day === currentDay;
           const label = door.state === 'current-open' ? 'Disponible' :
             door.state === 'current-locked' ? 'Ouvre à midi' :
-            door.state === 'past' ? 'À revoir' : 'Verrouillée';
+            door.state === 'past' ? 'Révélée' : 'Verrouillée';
           const name = `${door.date} décembre : ${label}`;
           return current ? (
             <button key={door.day} className="door-tile door-tile--current" type="button"
@@ -78,7 +78,7 @@ export function DoorsSheet({ visible, currentDay, dropOpen, ended = false, onSel
             <button key={door.day} className="door-tile door-tile--past" type="button"
               aria-label={name} onClick={() => onSelect(door.day)}>
               <span className="door-number">{door.date}</span>
-              <span className="door-past-label">À revoir</span>
+              <span className="door-past-label">Révélée</span>
             </button>
           ) : (
             <div key={door.day} className={`door-tile door-tile--${door.state}`}
