@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { DEMO_SECONDS, getDrop, remainingSeconds, timeParts, dateLabel, getDoors, campaignEnded, getReward, calendarReminder } = require(process.argv[2] || '../.test-build/drop.js');
+const { DEMO_SECONDS, getDrop, remainingSeconds, timeParts, dateLabel, getDoors, campaignEnded, getReward, calendarReminder, canViewArchive, nextDemoDay } = require(process.argv[2] || '../.test-build/drop.js');
 const noon = Date.UTC(2026, 11, 11, 11);
 test('Benin noon is 11 UTC, first day and French date', () => {
   assert.deepEqual(getDrop(noon - 35_000), { day: Date.UTC(2026,11,11), number: 1, opensAt: noon });
@@ -50,6 +50,9 @@ test('every date has a distinct fictitious offer and claim code', () => {
   const rewards = Array.from({length:21}, (_, index) => getReward(Date.UTC(2026,11,11 + index)));
   assert.equal(new Set(rewards.map(reward => reward.code)).size, 21);
   assert.equal(new Set(rewards.map(reward => reward.detail)).size, 21);
+  assert.equal(new Set(rewards.map(reward => reward.title)).size, 21);
+  assert.equal(new Set(rewards.map(reward => reward.art)).size, 21);
+  assert.equal(new Set(rewards.map(reward => reward.clue)).size, 21);
   assert.equal(getReward(Date.UTC(2026,11,11), true).code, 'DROP-DEMO');
 });
 test('calendar download targets Benin noon with a five-minute alarm', () => {
@@ -77,4 +80,23 @@ test('demo countdown starts at five seconds and reaches zero', () => {
   assert.equal(remainingSeconds(target, now), 5);
   assert.equal(remainingSeconds(target, target - 1), 1);
   assert.equal(remainingSeconds(target, target), 0);
+});
+
+test('archive access never opens a current or future door', () => {
+  const current = Date.UTC(2026,11,15);
+  assert.equal(canViewArchive(Date.UTC(2026,11,11), current, false), true);
+  assert.equal(canViewArchive(current, current, false), false);
+  assert.equal(canViewArchive(Date.UTC(2026,11,16), current, false), false);
+  assert.equal(canViewArchive(Date.UTC(2026,11,10), current, true), false);
+  assert.equal(canViewArchive(current + 1, current, true), false);
+  assert.equal(canViewArchive(Date.UTC(2026,11,31), current, true), true);
+  assert.equal(canViewArchive(Date.UTC(2027,0,1), current, true), false);
+});
+test('demo advances across all dates and wraps to day one', () => {
+  let day = Date.UTC(2026,11,11);
+  for (let i = 0; i < 21; i++) {
+    assert.equal(getDrop(day).number, i + 1);
+    day = nextDemoDay(day);
+  }
+  assert.equal(day, Date.UTC(2026,11,11));
 });
