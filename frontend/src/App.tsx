@@ -23,7 +23,8 @@ export default function App() {
   const [feedback, setFeedback] = useState<{ target: number; text: string } | null>(null);
   const actual = getDrop(now);
   const drop = demo ? { day: CAMPAIGN_START, number: 1, opensAt: demoTarget } : actual;
-  const seconds = remainingSeconds(drop.opensAt, now);
+  const remaining = remainingSeconds(drop.opensAt, now);
+  const seconds = demo ? Math.min(DEMO_SECONDS, remaining) : remaining;
   const ended = !demo && campaignEnded(now);
   const open = !ended && seconds === 0;
   const reward = getReward(drop.day, demo);
