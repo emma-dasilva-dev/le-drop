@@ -7,7 +7,7 @@ A mobile-first frontend exercise for PAE: a daily surprise unlocked at noon duri
 - **[Live website](https://le-drop-demo.netlify.app/)** — current daily campaign.
 - **[Interactive demo](https://le-drop-demo.netlify.app/?demo=1)** — test the reveal at any time.
 
-Open the deployed site normally for the live campaign, or append `?demo=1` to its URL for a repeatable 35-second demonstration. Demo mode remains usable outside the campaign dates.
+Open the deployed site normally for the live campaign, or append `?demo=1` to its URL for a repeatable 5-second demonstration. Demo mode remains usable outside the campaign dates.
 
 1. Watch the countdown or select **Simuler midi** to open the door immediately.
 2. Watch the lock dissolve and the pink curtain panels open to reveal the illustrative reward.
@@ -22,12 +22,12 @@ Open the deployed site normally for the live campaign, or append `?demo=1` to it
 | Reference card | Responsive dark layout, Poppins, arched WebP artwork and matching controls |
 | Live countdown | Absolute timestamps, noon in Benin (UTC+1), updates after tab suspension or reload |
 | Daily progression | December 11–31, 2026; advances at midnight; final campaign state on January 1 |
-| Reveal | CSS lock dissolve, gathering curtain panels and a product showcase; reduced-motion support |
+| Reveal | CSS lock dissolve, twelve connected gathering folds and a staged product showcase; reduced-motion support |
 | Calendar | 21 dates, featured current door, past and locked future states, keyboard-accessible modal |
 | Reward | Date-specific fictitious bubble tea offers and demo claim codes; clipboard confirmation |
 | Reminder | On-page opening feedback; optional .ics download in normal mode with a five-minute calendar alarm |
 | Sharing | Native share where supported, clipboard or manual link fallback |
-| Demo | Repeatable 35-second countdown and instant noon simulation |
+| Demo | Repeatable 5-second countdown and instant noon simulation |
 
 ## Run locally
 
@@ -51,7 +51,7 @@ npm run build
 npm run preview
 ```
 
-Ten unit tests cover the countdown, midnight rollover on all 21 dates, calendar states, campaign expiry, distinct mock rewards and calendar reminders. All ten tests passed in the local submission build. ESLint and the TypeScript/Vite production build completed successfully. The dependency audit reported zero known vulnerabilities.
+Eleven unit tests cover the countdown, midnight rollover on all 21 dates, calendar states, campaign expiry, distinct mock rewards and calendar reminders. All ten original tests passed in the local submission build; the additional five-second demo test and updated motion branch still require a fresh verification. ESLint and the TypeScript/Vite production build completed successfully. The dependency audit reported zero known vulnerabilities.
 
 ## Project structure
 
