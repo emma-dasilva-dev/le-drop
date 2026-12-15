@@ -61,7 +61,7 @@ const offers = [
   { title: 'Une entrée au musée', detail: 'Une visite offerte', clue: 'Des œuvres à découvrir.', art: 'museum', color: '#b8b3e1' },
   { title: 'Un mocktail offert', detail: 'Un verre festif sans alcool', clue: 'Un verre coloré pour trinquer.', art: 'mocktail', color: '#e3b18a' },
   { title: 'Un dessert offert', detail: 'Une part de gâteau', clue: 'Une dernière bouchée sucrée.', art: 'cake', color: '#e1a6b0' },
-  { title: 'Un accès à un concert', detail: 'Une place offerte', clue: 'La musique prend vie.', art: 'concert', color: '#c5b2e5' },
+  { title: 'Un accès à un concert', detail: 'Une soirée au rythme de la musique', clue: 'La musique prend vie.', art: 'concert', color: '#c5b2e5' },
   { title: 'Un bon cadeau offert', detail: 'La dernière surprise du Drop', clue: 'Un dernier cadeau pour finir l’année.', art: 'voucher', color: '#e5c483' },
 ] as const;
 
