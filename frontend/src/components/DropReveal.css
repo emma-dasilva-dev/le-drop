@@ -151,3 +151,15 @@
   .visual--open .reveal-curtain { visibility: hidden; }
   .visual--open .reward-showcase { animation: none; opacity: 1; transform: none; }
 }
+
+/* Only shown after the visitor requests a reminder. */
+.calendar-reminder {
+  background: transparent;
+  color: #d7d2d4;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+.calendar-reminder:focus-visible { outline-color: #bdbdbd; }
