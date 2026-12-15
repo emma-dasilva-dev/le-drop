@@ -1,4 +1,6 @@
 import { useState, type CSSProperties } from 'react';
+import type { getReward } from '../lib/drop';
+import { RewardArtwork } from './RewardArtwork';
 
 const PLEAT_COUNT = 6;
 
@@ -41,7 +43,7 @@ function CurtainPanel({ side }: { side: 'left' | 'right' }) {
   );
 }
 
-export function DropVisual({ open, detail = 'La surprise du jour' }: { open: boolean; detail?: string }) {
+export function DropVisual({ open, reward }: { open: boolean; reward: ReturnType<typeof getReward> }) {
   const [failed, setFailed] = useState(false);
 
   return (
@@ -54,7 +56,7 @@ export function DropVisual({ open, detail = 'La surprise du jour' }: { open: boo
             <span className="reward-kicker">LE DROP DU JOUR</span>
             <div className="drink-stage" aria-hidden="true">
               <div className="reward-glow" />
-              <svg className="drink-hero" viewBox="0 0 240 300" fill="none">
+              {reward.art === 'tea' ? <svg className="drink-hero" viewBox="0 0 240 300" fill="none">
                 <defs>
                   <linearGradient id="tea" x1="0" y1="0" x2="1" y2=".12">
                     <stop stopColor="#80503b"/><stop offset=".13" stopColor="#c58d64"/>
@@ -114,11 +116,11 @@ export function DropVisual({ open, detail = 'La surprise du jour' }: { open: boo
                   <ellipse cx="132" cy="9" rx="6.4" ry="2.3" fill="#4a1c2c" stroke="#e3a0ad" strokeWidth="1.4"/>
                   <path d="M40 83Q120 100 200 83" stroke="#fff" strokeOpacity=".65" strokeWidth="1.4"/>
                 </g>
-              </svg>
+              </svg> : <RewardArtwork art={reward.art} color={reward.color} />}
             </div>
             <div className="reward-copy">
-              <strong>Un bubble tea<br />offert.</strong>
-              <span>{detail}</span>
+              <strong>{reward.title}.</strong>
+              <span>{reward.detail}</span>
             </div>
           </div>
         </div>
