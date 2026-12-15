@@ -1,6 +1,6 @@
 # Le Drop
 
-A mobile-first frontend exercise for PAE: a daily surprise unlocked at noon during the December campaign. Built with React, TypeScript and Vite, with Poppins typography and CSS animation.
+A mobile-first frontend prototype for PAE's December campaign: one surprise, unlocked every day at noon. The exercise reproduces the supplied card design, implements a real countdown and introduces a custom reward reveal. Built with React, TypeScript, Vite, Poppins and CSS animation.
 
 ## Try the experience
 
@@ -9,10 +9,10 @@ A mobile-first frontend exercise for PAE: a daily surprise unlocked at noon duri
 
 Open the deployed site normally for the live campaign, or append `?demo=1` to its URL for a repeatable 5-second demonstration. Demo mode remains usable outside the campaign dates.
 
-1. Watch the five-second countdown or select **Simuler midi** to restart it; the door opens automatically at zero.
-2. Watch the lock dissolve and the pink curtain panels open to reveal the illustrative reward.
+1. Watch the five-second countdown or select **Simuler midi** to restart it. The final three seconds progress from light red to deep red; the door opens automatically at zero.
+2. Watch the lock dissolve and the pink curtains gather outward to reveal the day's illustrated reward. The clue disappears, and the countdown gives way to a dedicated redemption state.
 3. Select **Récupérer mon code**, then **Copier mon code**.
-4. Select **Jour suivant** to simulate the next date, then open **Les 21 portes** and tap a past date to replay its surprise. Future dates stay locked.
+4. Select **Jour suivant** to simulate the next date, then open **Les 21 portes** and tap a past date to replay its surprise. Past doors are labelled **Révélée**; future dates stay locked.
 5. Select **Relancer** to replay the countdown and reset the mock claim.
 
 ## Functionality
@@ -20,11 +20,11 @@ Open the deployed site normally for the live campaign, or append `?demo=1` to it
 | Feature | Implementation |
 | --- | --- |
 | Reference card | Responsive dark layout, Poppins, arched WebP artwork and matching controls |
-| Live countdown | Absolute timestamps, noon in Benin (UTC+1), updates after tab suspension or reload |
+| Live countdown | Absolute timestamps, noon in Benin (UTC+1), updates after tab suspension or reload; progressive red accents at 03, 02 and 01 seconds |
 | Daily progression | December 11–31, 2026; advances at midnight; final campaign state on January 1 |
-| Reveal | CSS lock dissolve, staggered pleat gathering and a staged product showcase; reduced-motion support |
-| Calendar | 21 dates, featured current door, browsable archive and locked future states, keyboard-accessible modal |
-| Reward | 21 distinct fictional offers, clues, vector illustrations and claim codes; expired offers are view-only |
+| Reveal | CSS lock dissolve and staggered curtain pleats; larger product illustration, restrained magenta lighting and clear reward typography; reduced-motion support |
+| Calendar | 21 dates, featured current door, clickable Révélée archive entries and locked future dates; keyboard-accessible modal |
+| Reward | 21 distinct fictional offers, pre-opening clues, vector illustrations and mock claim codes; selectable and copyable code panel; expired offers are view-only |
 | Reminder | On-page opening feedback; optional .ics download in normal mode with a five-minute calendar alarm |
 | Sharing | Native share where supported, clipboard or manual link fallback |
 | Demo | Repeatable 5-second countdown, noon simulation and next-day simulation |
@@ -51,7 +51,9 @@ npm run build
 npm run preview
 ```
 
-Thirteen unit tests cover the countdown, midnight rollover on all 21 dates, calendar states, campaign expiry, distinct mock rewards and calendar reminders. All ten original tests passed in the local submission build; the additional demo and archive tests and updated motion branch still require a fresh verification. ESLint and the TypeScript/Vite production build completed successfully. The dependency audit reported zero known vulnerabilities.
+Thirteen automated tests cover countdown timing, midnight rollover across all 21 dates, calendar states, campaign expiry, reward uniqueness, calendar export, archive access and the five-second demo cycle. Netlify runs the suite before producing a TypeScript/Vite build; a failed test prevents publication.
+
+The reward dataset contains 21 distinct titles, descriptions, clues and artwork identifiers. Run the commands above to verify the current checkout. Manual browser checks should cover the normal and demo modes, mobile layout, curtain reveal, keyboard navigation, reduced motion, archive replay and code copying.
 
 ## Project structure
 
