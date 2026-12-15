@@ -9,7 +9,7 @@ A mobile-first frontend exercise for PAE: a daily surprise unlocked at noon duri
 
 Open the deployed site normally for the live campaign, or append `?demo=1` to its URL for a repeatable 5-second demonstration. Demo mode remains usable outside the campaign dates.
 
-1. Watch the countdown or select **Simuler midi** to open the door immediately.
+1. Watch the five-second countdown or select **Simuler midi** to restart it; the door opens automatically at zero.
 2. Watch the lock dissolve and the pink curtain panels open to reveal the illustrative reward.
 3. Select **Récupérer mon code**, then **Copier mon code**.
 4. Select **Jour suivant** to simulate the next date, then open **Les 21 portes** and tap a past date to replay its surprise. Future dates stay locked.
@@ -27,7 +27,7 @@ Open the deployed site normally for the live campaign, or append `?demo=1` to it
 | Reward | 21 distinct fictional offers, clues, vector illustrations and claim codes; expired offers are view-only |
 | Reminder | On-page opening feedback; optional .ics download in normal mode with a five-minute calendar alarm |
 | Sharing | Native share where supported, clipboard or manual link fallback |
-| Demo | Repeatable 5-second countdown, instant noon simulation and next-day simulation |
+| Demo | Repeatable 5-second countdown, noon simulation and next-day simulation |
 
 ## Run locally
 
