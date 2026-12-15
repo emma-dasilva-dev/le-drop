@@ -2,24 +2,41 @@ import { useState, type CSSProperties } from 'react';
 
 const PLEAT_COUNT = 6;
 
+// Widths and travel are expressed in original pleat widths, outer edge first.
+// Adjacent edges share the same position at every keyframe. Interpolating
+// with a common easing curve keeps the curtain continuous as it gathers.
+const GATHER_STAGES = [
+  { widths: [1, 1, .99, .96, .91, .79], shift: 0 },
+  { widths: [.98, .91, .78, .64, .49, .35], shift: .12 },
+  { widths: [.72, .62, .50, .40, .30, .24], shift: .45 },
+  { widths: [.42, .38, .32, .28, .24, .20], shift: 2.1 },
+];
+
+function getPleatStyle(side: 'left' | 'right', index: number): CSSProperties {
+  const direction = side === 'left' ? -1 : 1;
+  const textureIndex = side === 'left' ? index : PLEAT_COUNT * 2 - 1 - index;
+  const style: Record<string, string | number> = {
+    backgroundImage: `url("${import.meta.env.BASE_URL}assets/drop-bg.webp")`,
+    '--pleat-offset': `${index * 100 / PLEAT_COUNT}%`,
+    '--texture-offset': `${textureIndex * 100 / (PLEAT_COUNT * 2 - 1)}%`,
+    '--fold-light-delay': `${(PLEAT_COUNT - 1 - index) * 30}ms`,
+  };
+
+  GATHER_STAGES.forEach(({ widths, shift }, stage) => {
+    const outerWidth = widths.slice(0, index).reduce((sum, width) => sum + width, 0);
+    style[`--gather-x-${stage + 1}`] = `${direction * (index - outerWidth + shift) * 100}%`;
+    style[`--gather-width-${stage + 1}`] = widths[index];
+  });
+
+  return style as CSSProperties;
+}
+
 function CurtainPanel({ side }: { side: 'left' | 'right' }) {
   return (
     <div className={`curtain-panel curtain-panel--${side}`}>
-      {Array.from({ length: PLEAT_COUNT }, (_, index) => {
-        // Index from the outer edge; the inner folds lead the gathering.
-        const textureIndex = side === 'left' ? index : PLEAT_COUNT * 2 - 1 - index;
-        const direction = side === 'left' ? -1 : 1;
-        const style = {
-          backgroundImage: `url("${import.meta.env.BASE_URL}assets/drop-bg.webp")`,
-          '--pleat-offset': `${index * 100 / PLEAT_COUNT}%`,
-          '--texture-offset': `${textureIndex * 100 / (PLEAT_COUNT * 2 - 1)}%`,
-          '--pleat-delay': `${(PLEAT_COUNT - 1 - index) * 0.026 + (side === 'right' ? 0.045 : 0)}s`,
-          '--travel-start': `${direction * (index + 1) * 8}%`,
-          '--travel-gather': `${direction * (index + 1) * 76}%`,
-          '--travel-exit': `${direction * (index + 1) * 112}%`,
-        } as CSSProperties;
-        return <span key={index} className="curtain-pleat" style={style} />;
-      })}
+      {Array.from({ length: PLEAT_COUNT }, (_, index) => (
+        <span key={index} className="curtain-pleat" style={getPleatStyle(side, index)} />
+      ))}
     </div>
   );
 }
