@@ -210,9 +210,9 @@
 /* The reference timer stays still until the last ten seconds. */
 .drop-page--imminent .visual::after { opacity: .68; transition: opacity 1s ease; }
 .countdown--imminent .time-unit:last-child .time-value { animation: final-tick .32s ease-out both; }
-.countdown--urgent .time-unit:last-child .time-value { color: #F3A0CF; }
-.countdown--warning .time-unit:last-child .time-value { color: #E36AB1; }
-.countdown--final .time-unit:last-child .time-value { color: #CB4093; }
+.countdown--urgent .time-unit:last-child .time-value { color: #ff999f; }
+.countdown--warning .time-unit:last-child .time-value { color: #e96a75; }
+.countdown--final .time-unit:last-child .time-value { color: #c83b4b; }
 @keyframes final-tick {
   from { opacity: .72; transform: translateY(2px); }
   to { opacity: 1; transform: translateY(0); }
