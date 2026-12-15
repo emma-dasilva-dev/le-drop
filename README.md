@@ -22,7 +22,7 @@ Open the deployed site normally for the live campaign, or append `?demo=1` to it
 | Reference card | Responsive dark layout, Poppins, arched WebP artwork and matching controls |
 | Live countdown | Absolute timestamps, noon in Benin (UTC+1), updates after tab suspension or reload |
 | Daily progression | December 11–31, 2026; advances at midnight; final campaign state on January 1 |
-| Reveal | CSS lock dissolve, curved-edge fabric gathering and a staged product showcase; reduced-motion support |
+| Reveal | CSS lock dissolve, staggered pleat gathering and a staged product showcase; reduced-motion support |
 | Calendar | 21 dates, featured current door, browsable archive and locked future states, keyboard-accessible modal |
 | Reward | 21 distinct fictional offers, clues, vector illustrations and claim codes; expired offers are view-only |
 | Reminder | On-page opening feedback; optional .ics download in normal mode with a five-minute calendar alarm |
