@@ -4,6 +4,9 @@ A mobile-first frontend exercise for PAE: a daily surprise unlocked at noon duri
 
 ## Try the experience
 
+- **[Live website](https://le-drop-demo.netlify.app/)** — current daily campaign.
+- **[Interactive demo](https://le-drop-demo.netlify.app/?demo=1)** — test the reveal at any time.
+
 Open the deployed site normally for the live campaign, or append `?demo=1` to its URL for a repeatable 35-second demonstration. Demo mode remains usable outside the campaign dates.
 
 1. Watch the countdown or select **Simuler midi** to open the door immediately.
@@ -48,7 +51,7 @@ npm run build
 npm run preview
 ```
 
-Ten unit tests cover the countdown, midnight rollover on all 21 dates, calendar states, campaign expiry, distinct mock rewards and calendar reminders. The logic and test files were executed successfully under Node 22.16.0; the Node 24 production build, lint and final device checks should also be run before publication.
+Ten unit tests cover the countdown, midnight rollover on all 21 dates, calendar states, campaign expiry, distinct mock rewards and calendar reminders. All ten tests passed in the local submission build. ESLint and the TypeScript/Vite production build completed successfully. The dependency audit reported zero known vulnerabilities.
 
 ## Project structure
 
@@ -62,7 +65,7 @@ Ten unit tests cover the countdown, midnight rollover on all 21 dates, calendar 
 
 ## Deployment
 
-Import this GitHub repository into Netlify and deploy branch `main`. The root configuration sets the base directory to `frontend`, Node.js to 24, and publish directory to `dist` relative to the base. Netlify installs dependencies and runs the configured build command. No environment variables or backend are required.
+Import this GitHub repository into Netlify and deploy branch `main`. The root configuration sets the base directory to `frontend`, Node.js to 24, and publish directory to `dist` relative to the base. Netlify installs dependencies and runs `npm test && npm run build`. No environment variables or backend are required.
 
 ## Scope and assumptions
 
