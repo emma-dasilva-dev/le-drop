@@ -117,7 +117,7 @@ export default function App() {
             <p className="feedback" role="status">{open && subscribed && message.startsWith('Rappel activé') ? 'Le Drop est ouvert ! Tu peux découvrir la surprise.' : message}</p>
       </section>
       {demo && <aside className="demo-tools" aria-label="Outils de démonstration">
-        <span>Mode démo · 35 secondes · code fictif</span>
+        <span>Mode démo · {DEMO_SECONDS} secondes · code fictif</span>
         <button type="button" onClick={() => {setDemoTarget(Date.now()); setReminderFor(null); setClaimedFor(null); setCopiedFor(null); setFeedback(null);}}>Simuler midi</button>
         <button type="button" onClick={resetDemo}><RotateCcw size={14} /> Relancer</button>
         <a href={window.location.pathname}>Mode normal</a>
