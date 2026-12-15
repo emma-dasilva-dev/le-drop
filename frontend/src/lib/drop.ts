@@ -3,7 +3,7 @@ export const CAMPAIGN_START = Date.UTC(2026, 11, 11);
 export const CAMPAIGN_END = Date.UTC(2026, 11, 31);
 const DAY = 86_400_000;
 const OFFSET = 3_600_000;
-export const DEMO_SECONDS = 35;
+export const DEMO_SECONDS = 5;
 export const REWARD_CODE = 'DROP-DEMO';
 
 export function campaignEnded(now: number) {
