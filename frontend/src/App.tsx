@@ -110,14 +110,15 @@ export default function App() {
         </div>
         <button type="button" className="icon-button" aria-label="Partager le Drop" onClick={shareDrop}><Share size={23} strokeWidth={1.6} /></button>
       </header>
-      <DropVisual key={`${viewingDay}-${replay}`} open={showReward} reward={reward} />
+      <DropVisual key={`${viewingDay}-${replay}`} open={showReward} reward={reward} archived={archived} />
       <section className={`drop-details${showReward ? ' drop-details--open' : ''}`} aria-label="Informations sur le Drop">
             <p className="opening-label" aria-live="polite">{archived ? 'Surprise passée' : finished ? 'Campagne terminée' : open ? 'Disponible maintenant' : 'Ouvre à midi'}</p>
-            {!ended && !archived && <Countdown seconds={seconds} />}
+            {!ended && !archived && !open && <Countdown seconds={seconds} />}
             <div className="drop-description">
-              <h2>{finished ? 'Les 21 portes ont été révélées.' : showReward ? `${reward.title} !` : `« ${reward.clue} »`}</h2>
-              <p>{archived ? 'Cette offre est terminée. Redécouvre la surprise de ce jour.' : finished ? 'Retrouve toutes les surprises dans le calendrier.' : open ? 'Le secret du jour est révélé. À toi de jouer.' : 'Rush : les plus rapides repartent avec un code.'}</p>
+              {!showReward && <h2>{finished ? 'Les 21 portes ont été révélées.' : `« ${reward.clue} »`}</h2>}
+              <p>{archived ? 'Cette offre est terminée. Tu peux revoir la révélation.' : finished ? 'Retrouve toutes les surprises dans le calendrier.' : open ? 'À récupérer aujourd’hui uniquement.' : 'Rush : les plus rapides repartent avec un code.'}</p>
             </div>
+            {showReward && <p className="revealed-clue">Indice : « {reward.clue} »</p>}
             {archived ? (
               <div className="claim-area">
                 <button type="button" className="primary-button" onClick={() => setArchiveDay(null)}>{ended ? 'Retour à la campagne' : 'Retour au Drop du jour'}</button>
