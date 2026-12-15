@@ -26,7 +26,7 @@ function CurtainPanel({ side }: { side: 'left' | 'right' }) {
   );
 }
 
-export function DropVisual({ open, reward }: { open: boolean; reward: ReturnType<typeof getReward> }) {
+export function DropVisual({ open, reward, archived = false }: { open: boolean; reward: ReturnType<typeof getReward>; archived?: boolean }) {
   const [failed, setFailed] = useState(false);
 
   return (
@@ -36,7 +36,7 @@ export function DropVisual({ open, reward }: { open: boolean; reward: ReturnType
       <div className="artwork">
         <div className="reward-art" aria-hidden={!open}>
           <div className="reward-showcase">
-            <span className="reward-kicker">LE DROP DU JOUR</span>
+            <span className="reward-kicker">{archived ? 'LE DROP · ARCHIVE' : 'LE DROP DU JOUR'}</span>
             <div className="drink-stage" aria-hidden="true">
               <div className="reward-glow" />
               {reward.art === 'tea' ? <svg className="drink-hero" viewBox="0 0 240 300" fill="none">
@@ -102,7 +102,7 @@ export function DropVisual({ open, reward }: { open: boolean; reward: ReturnType
               </svg> : <RewardArtwork art={reward.art} color={reward.color} />}
             </div>
             <div className="reward-copy">
-              <strong>{reward.title}.</strong>
+              <h2>{reward.title}</h2>
               <span>{reward.detail}</span>
             </div>
           </div>
