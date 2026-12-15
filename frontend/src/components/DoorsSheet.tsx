@@ -7,15 +7,16 @@ type DoorsSheetProps = {
   visible: boolean;
   currentDay: number;
   dropOpen: boolean;
+  ended?: boolean;
   onDismiss: () => void;
 };
 
-export function DoorsSheet({ visible, currentDay, dropOpen, onDismiss }: DoorsSheetProps) {
+export function DoorsSheet({ visible, currentDay, dropOpen, ended = false, onDismiss }: DoorsSheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const doors = getDoors(currentDay, dropOpen);
+  const doors = getDoors(currentDay, dropOpen, ended);
   // Feature today's door first, then show the remaining dates in order.
-  const ordered = [...doors.filter(door => door.day === currentDay), ...doors.filter(door => door.day !== currentDay)];
+  const ordered = ended ? doors : [...doors.filter(door => door.day === currentDay), ...doors.filter(door => door.day !== currentDay)];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -61,7 +62,7 @@ export function DoorsSheet({ visible, currentDay, dropOpen, onDismiss }: DoorsSh
       <p id="doors-intro" className="doors-intro">Du 11 au 31 décembre, une par jour à midi.</p>
       <div className="doors-grid">
         {ordered.map(door => {
-          const current = door.day === currentDay;
+          const current = !ended && door.day === currentDay;
           const label = door.state === 'current-open' ? 'Disponible' :
             door.state === 'current-locked' ? 'Ouvre à midi' :
             door.state === 'past' ? 'Passée' : 'Verrouillée';
