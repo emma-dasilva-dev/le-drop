@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { getDrop, remainingSeconds, timeParts, dateLabel, getDoors, campaignEnded, getReward, calendarReminder } = require(process.argv[2] || '../.test-build/drop.js');
+const { DEMO_SECONDS, getDrop, remainingSeconds, timeParts, dateLabel, getDoors, campaignEnded, getReward, calendarReminder } = require(process.argv[2] || '../.test-build/drop.js');
 const noon = Date.UTC(2026, 11, 11, 11);
 test('Benin noon is 11 UTC, first day and French date', () => {
   assert.deepEqual(getDrop(noon - 35_000), { day: Date.UTC(2026,11,11), number: 1, opensAt: noon });
@@ -68,4 +68,13 @@ test('all 21 days advance correctly from midnight to noon', () => {
     assert.equal(remainingSeconds(target, target - 1), 1);
     assert.equal(remainingSeconds(target, target), 0);
   }
+});
+
+test('demo countdown starts at five seconds and reaches zero', () => {
+  const now = Date.UTC(2026,11,15,10);
+  const target = now + DEMO_SECONDS * 1000;
+  assert.equal(DEMO_SECONDS, 5);
+  assert.equal(remainingSeconds(target, now), 5);
+  assert.equal(remainingSeconds(target, target - 1), 1);
+  assert.equal(remainingSeconds(target, target), 0);
 });
