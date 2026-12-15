@@ -1,30 +1,31 @@
-/* Reward layout and staged curtain choreography. */
+/* Reward presentation: one focal product, restrained magenta lighting. */
 .artwork .reward-art {
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 10% 14px 6%;
+  padding: 11% clamp(12px, 4cqw, 20px) 7%;
   background:
-    radial-gradient(ellipse at 50% 46%, #b76a8270 0%, transparent 54%),
-    radial-gradient(ellipse at 50% 34%, #68314b, #271a27 65%, #151218);
+    radial-gradient(ellipse at 50% 43%, #a44b8270 0%, transparent 62%),
+    radial-gradient(ellipse at 50% 45%, #49273f, #251924 72%, #191318);
 }
 .reward-showcase {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   justify-items: center;
   align-items: center;
-  gap: clamp(5px, 1.8cqw, 10px);
+  gap: clamp(4px, 1.2cqw, 7px);
   width: 100%;
   height: 100%;
   min-height: 0;
+  min-width: 0;
   text-align: center;
 }
 .reward-kicker {
-  color: #f3c5d5;
+  color: #e8b2d1;
   font-size: clamp(9px, 2.7cqw, 12px);
   font-weight: 600;
-  letter-spacing: .15em;
-  line-height: 1.3;
+  letter-spacing: .16em;
+  line-height: 1.4;
 }
 .drink-stage {
   position: relative;
@@ -37,9 +38,8 @@
 }
 .reward-glow {
   position: absolute;
-  inset: 12% 4%;
-  background: radial-gradient(ellipse, #ed92ab55, #ed92ab12 55%, transparent 73%);
-  filter: blur(10px);
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 48%, #de83be26, transparent 66%);
   z-index: -1;
 }
 .drink-hero {
@@ -47,25 +47,27 @@
   width: 100%;
   height: 100%;
   min-height: 0;
-  max-width: 240px;
-  filter: drop-shadow(0 8px 16px #18091155);
+  max-width: 290px;
+  overflow: visible;
+  filter: drop-shadow(0 10px 12px #130a144d);
 }
 .reward-copy { min-width: 0; width: 100%; }
-.reward-copy strong {
-  display: block;
+.reward-copy h2 {
+  margin: 0;
   color: #fff;
-  font-size: clamp(20px, 6.8cqw, 33px);
+  font-size: clamp(21px, 7.4cqw, 35px);
   font-weight: 600;
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: -.045em;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 .reward-copy > span {
   display: block;
-  color: #e3bac8;
-  font-size: clamp(10px, 3cqw, 13px);
+  color: #e0c5d6;
+  font-size: clamp(10px, 3.1cqw, 13px);
   line-height: 1.4;
-  margin-top: 6px;
+  margin-top: 5px;
 }
 /* Twelve texture strips preserve the original artwork while gathering.
    Each strip travels toward its own outer edge, with the centre leading. */
@@ -184,10 +186,37 @@
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: none; }
 }
-.drop-details--open .opening-label { color: #d7a9b8; }
-.drop-details--open .drop-description { margin-top: 6px; }
-.drop-details--open .reward-code { user-select: text; }
-.drop-details--open .reward-code strong { overflow-wrap: anywhere; }
+.drop-details--open { margin-top: clamp(16px, 5cqw, 22px); }
+.drop-details--open .opening-label { color: #e9b6d4; font-size: clamp(13px, 3.7cqw, 15px); }
+.drop-details--open .drop-description { margin: 6px 0 0; }
+.drop-details--open .drop-description p { margin-top: 0; }
+.revealed-clue {
+  display: inline-block;
+  max-width: 100%;
+  margin: 9px auto 0;
+  padding: 5px 11px;
+  border: 1px solid #533848;
+  border-radius: 999px;
+  color: #d9bccf;
+  font-size: clamp(10px, 2.9cqw, 12px);
+  line-height: 1.5;
+}
+.drop-details--open .claim-area .primary-button { margin-top: 16px; }
+.drop-details--open .reward-code {
+  user-select: text;
+  border: 1px dashed #78516a;
+  border-radius: 12px;
+  background: #241c23;
+  padding: 13px 10px;
+  gap: 4px;
+}
+.drop-details--open .reward-code strong {
+  overflow-wrap: anywhere;
+  font-size: clamp(18px, 5.4cqw, 24px);
+  color: #f8d2e9;
+  letter-spacing: .07em;
+  font-variant-numeric: tabular-nums;
+}
 .reward-disclaimer { margin: 8px 0 0; color: #a6a3a5; font-size: 11px; }
 /* The reference timer stays still until the last ten seconds. */
 .drop-page--imminent .visual::after { opacity: .68; transition: opacity 1s ease; }
