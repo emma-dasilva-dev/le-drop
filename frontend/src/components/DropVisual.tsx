@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export function DropVisual({ open }: { open: boolean }) {
+export function DropVisual({ open, detail = 'La surprise du jour' }: { open: boolean; detail?: string }) {
   const [failed, setFailed] = useState(false);
   const curtainStyle = { backgroundImage: `url("${import.meta.env.BASE_URL}assets/drop-bg.webp")` };
 
@@ -78,7 +78,7 @@ export function DropVisual({ open }: { open: boolean }) {
             </div>
             <div className="reward-copy">
               <strong>Un bubble tea<br />offert.</strong>
-              <span>La surprise du jour</span>
+              <span>{detail}</span>
             </div>
           </div>
         </div>
