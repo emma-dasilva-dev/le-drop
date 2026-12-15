@@ -42,6 +42,7 @@
 /* The dialog title receives initial focus, not the close button. */
 .doors-heading h2:focus { outline: none; }
 .doors-sheet .doors-close:focus-visible,
+.doors-sheet .door-tile--past:focus-visible,
 .doors-sheet .door-tile--current:focus-visible { outline: 2px solid #bdbdbd; outline-offset: 3px; }
 .doors-intro { margin: 4px 0 clamp(10px, 4cqw, 18px); color: #aaa; font-size: clamp(13px, 3.75cqw, 17px); letter-spacing: -.02em; line-height: 1.5; }
 .doors-grid {
@@ -69,7 +70,8 @@
 }
 .door-number { font-size: clamp(17px, 5.2cqw, 27px); font-weight: 600; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .door-tile > svg { flex: none; }
-.door-tile--past { border-style: solid; border-color: #3c3c3e; }
+.door-tile--past { border-style: solid; border-color: #61505a; background: #30262d; color: #f1dbe4; }
+.door-tile--past:hover { background: #41313b; }
 .door-past-label { font-size: clamp(9px, 2.6cqw, 12px); }
 .door-tile--current {
   grid-column: span 2;
