@@ -118,7 +118,6 @@ export default function App() {
               {!showReward && <h2>{finished ? 'Les 21 portes ont été révélées.' : `« ${reward.clue} »`}</h2>}
               <p>{archived ? 'Cette offre est terminée. Tu peux revoir la révélation.' : finished ? 'Retrouve toutes les surprises dans le calendrier.' : open ? 'À récupérer aujourd’hui uniquement.' : 'Rush : les plus rapides repartent avec un code.'}</p>
             </div>
-            {showReward && <p className="revealed-clue">Indice : « {reward.clue} »</p>}
             {archived ? (
               <div className="claim-area">
                 <button type="button" className="primary-button" onClick={() => setArchiveDay(null)}>{ended ? 'Retour à la campagne' : 'Retour au Drop du jour'}</button>
