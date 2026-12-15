@@ -1,18 +1,27 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { getReward } from '../lib/drop';
 import { RewardArtwork } from './RewardArtwork';
 
-// Use continuous texture panels rather than individually scaled slices.
-const curtainTexture = {
-  backgroundImage: `url("${import.meta.env.BASE_URL}assets/drop-bg.webp")`,
-};
+const PLEAT_COUNT = 6;
 
 function CurtainPanel({ side }: { side: 'left' | 'right' }) {
   return (
     <div className={`curtain-panel curtain-panel--${side}`}>
-      <div className="curtain-fabric" style={curtainTexture}>
-        <span className="curtain-fold-light" />
-      </div>
+      {Array.from({ length: PLEAT_COUNT }, (_, index) => {
+        // Index from the outer edge; the inner folds lead the gathering.
+        const textureIndex = side === 'left' ? index : PLEAT_COUNT * 2 - 1 - index;
+        const direction = side === 'left' ? -1 : 1;
+        const style = {
+          backgroundImage: `url("${import.meta.env.BASE_URL}assets/drop-bg.webp")`,
+          '--pleat-offset': `${index * 100 / PLEAT_COUNT}%`,
+          '--texture-offset': `${textureIndex * 100 / (PLEAT_COUNT * 2 - 1)}%`,
+          '--pleat-delay': `${(PLEAT_COUNT - 1 - index) * 0.026 + (side === 'right' ? 0.045 : 0)}s`,
+          '--travel-start': `${direction * (index + 1) * 8}%`,
+          '--travel-gather': `${direction * (index + 1) * 76}%`,
+          '--travel-exit': `${direction * (index + 1) * 112}%`,
+        } as CSSProperties;
+        return <span key={index} className="curtain-pleat" style={style} />;
+      })}
     </div>
   );
 }
